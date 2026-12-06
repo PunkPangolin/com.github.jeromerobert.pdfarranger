@@ -37,7 +37,7 @@ modules:
 
   - python3-pikepdf-build-dependencies.yaml
   
-  # pikepdf img2pdf python_dateutil flit-core
+  # lxml pikepdf img2pdf python_dateutil
   - python3-modules.yaml
 
   - name: poppler
