@@ -21,27 +21,24 @@ cleanup-commands:
   - python3 -m compileall --invalidation-mode=unchecked-hash /app
 
 modules:
-
-  - flatpak-module-qpdf-pikepdf/pikepdf.yaml
-  # dependeny of python-dateutil
-  - python3-six.yaml
-  - python3-python-dateutil.yaml
-  # dependeny of img2pdf
-  - python3-flit-core.yaml
-
-  - name: image2pdf
-    buildsystem: simple
-    build-commands:
-      - pip3 install --verbose --no-index --find-links="file://${PWD}" --prefix=${FLATPAK_DEST}
-        img2pdf --no-build-isolation
+  # dependency of pikepdf
+  - name: qpdf
+    buildsystem: cmake-ninja
+    builddir: true
     sources:
-      # dependencies are satisfied through pikepdf installed earlier
-      - url: https://files.pythonhosted.org/packages/8e/97/ca44c467131b93fda82d2a2f21b738c8bcf63b5259e3b8250e928b8dd52a/img2pdf-0.6.3.tar.gz
-        sha256: 219518020f5bd242bdc46493941ea3f756f664c2e86f2454721e74353f58cd95
-        type: file
+      - url: https://github.com/qpdf/qpdf/releases/download/v12.4.3/qpdf-12.4.3.tar.gz
+        sha256: c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563
+        type: archive
         x-checker-data:
-          type: pypi
-          name: img2pdf
+          type: anitya
+          project-id: 5542
+          stable-only: true
+          url-template: https://github.com/qpdf/qpdf/releases/download/v$version/qpdf-$version.tar.gz
+
+  - python3-pikepdf-build-dependencies.yaml
+  
+  # lxml pikepdf img2pdf six python_dateutil flit-core
+  - python3-modules.yaml
 
   - name: poppler
     buildsystem: cmake-ninja
