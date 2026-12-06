@@ -1,13 +1,13 @@
-# Generated with flatpak-pip-generator --yaml --checker-data --runtime=org.gnome.Sdk//51 pikepdf img2pdf python_dateutil
+# Generated with flatpak-pip-generator --yaml --checker-data --runtime=org.gnome.Sdk//51 lxml pikepdf img2pdf python_dateutil
 name: python3-modules
 buildsystem: simple
 build-commands: []
 modules:
-  - name: python3-pikepdf
+  - name: python3-lxml
     buildsystem: simple
     build-commands:
       - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
-        --prefix=${FLATPAK_DEST} "pikepdf" --no-build-isolation
+        --prefix=${FLATPAK_DEST} "lxml" --no-build-isolation
     sources:
       - &id001
         type: file
@@ -16,6 +16,13 @@ modules:
         x-checker-data:
           type: pypi
           name: lxml
+  - name: python3-pikepdf
+    buildsystem: simple
+    build-commands:
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
+        --prefix=${FLATPAK_DEST} "pikepdf" --no-build-isolation
+    sources:
+      - *id001
       - &id002
         type: file
         url: https://files.pythonhosted.org/packages/07/49/7956d9efa9eba169257e507abdaa2822fcc0c81348a52bc06a576eb808b3/pikepdf-10.18.4.tar.gz
